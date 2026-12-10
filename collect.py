@@ -59,6 +59,9 @@ def region_group_from_address(address: str) -> str:
 
 
 def request_with_retry(url: str, params: dict, headers: dict | None = None) -> requests.Response:
+    # KOPIS 는 2026-11-19 부터 파이썬 기본 User-Agent 요청을 "400 Request Blocked" 로 막는다
+    # (식별 가능한 User-Agent 를 붙이면 정상 응답). 우리가 누구인지 밝히는 용도.
+    headers = {"User-Agent": "KidsShowMap/1.0 (bucheonkids.com; personal non-commercial)", **(headers or {})}
     last_error = None
     for attempt in range(RETRY_ATTEMPTS):
         try:
