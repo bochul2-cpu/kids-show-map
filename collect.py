@@ -273,8 +273,24 @@ def collect() -> list[dict]:
     return places
 
 
+def load_previous_tour_places() -> list[dict]:
+    """직전 TourAPI 항목("tour_" 접두어)을 그대로 넘겨준다.
+
+    여기서 KOPIS 공연만 남기고 파일을 새로 쓰면, 뒤이은 collect_tour.py 가 시간 초과로
+    강제 종료됐을 때 TourAPI 항목이 0건인 채로 커밋된다(2026-12-23). 교체는
+    collect_tour.py 가 수집에 성공했을 때만 한다.
+    """
+    try:
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            previous = json.load(f)["places"]
+    except (FileNotFoundError, json.JSONDecodeError, KeyError):
+        return []
+    return [p for p in previous if str(p.get("id", "")).startswith("tour_")]
+
+
 def main():
-    places = collect()
+    performances = collect()
+    places = performances + load_previous_tour_places()
     kst = timezone(timedelta(hours=9))
     payload = {
         "updated_at": datetime.now(kst).isoformat(),
@@ -284,7 +300,7 @@ def main():
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"{len(places)}개 공연 수집 완료 -> {DATA_PATH}")
+    print(f"{len(performances)}개 공연 수집 완료 (기존 TourAPI {len(places) - len(performances)}건 유지) -> {DATA_PATH}")
 
 
 if __name__ == "__main__":
