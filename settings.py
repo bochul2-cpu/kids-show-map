@@ -206,6 +206,32 @@ TOUR_PRIORITY_KEYWORD_TARGETS = [
     # 충남 태안 - 세계적 미로 디자이너가 만든 가변형 미로가 있는 관광농원.
     # 출처: https://mom-mom.net/travel/places/66f366c867183012ca4276b5
     ("체험·놀이", "바람아래관광농원"),
+    # 2026-12-28 - 주간 데이터 완전성 점검(전남 차례) - "전남 아이랑 가볼만한곳"/
+    # "전남 아이와 가볼 만한 곳 무료 나들이 명소" 계열 웹 검색으로 발견. 전부
+    # data/places.json에 없는 걸 확인했다(순천만국가정원·국립나주박물관·
+    # 함평엑스포공원은 이미 있어서 제외). TourAPI 실제 등록 여부는 API 키가 없는
+    # 이 환경에서 검증 못 했다. 순천만습지는 인접한 순천만국가정원(기존 등록)과는
+    # 별도 매표/시설이라 구분해서 추가.
+    # 출처: https://mom-mom.net/travel/playlists/64479f53625421ccd63899d6 ,
+    # https://www.news1.kr/amp/local/gwangju-jeonnam/5930708
+    ("나들이·산책", "순천만습지"),
+    # 여수 - 동백숲 산책로가 있는 무료 입장 명소. 출처:
+    # https://mom-mom.net/travel/places/69dc524677dc12db374598b3
+    ("나들이·산책", "오동도"),
+    # 목포 - 국내 최장(3.23km) 해상케이블카. 유명 랜드마크인데 데이터에 아예 없어서
+    # 확인 후 추가(기존 롯데월드타워/IFC몰과 같은 cat3='' 추정 패턴). 출처:
+    # https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_1_1_1.jsp?cid=2640483
+    ("나들이·산책", "목포해상케이블카"),
+    # 강진 병영면 - 조선시대 전라도 병마절도사 병영성. 입장 무료. 출처:
+    # https://namu.wiki/w/%EA%B0%95%EC%A7%84%20%EC%A0%84%EB%9D%BC%EB%B3%91%EC%98%81%EC%84%B1
+    ("나들이·산책", "전라병영성"),
+    # 강진 - 20만평 갈대밭과 4.16km 데크길을 갖춘 무료 생태 습지공원. 출처:
+    # https://www.telltrip.com/domestic-travel/gangjinman-ecological-park-reeds-biodiversity-winter-birds/
+    ("나들이·산책", "강진만생태공원"),
+    # 함평 대동면 - 2026년 4월부터 야외공간을 무료 개방한 생태공원. 함평읍에 있는
+    # 함평엑스포공원(기존 등록)과는 행정구역이 다른 별개 시설. 출처:
+    # https://www.wikitree.co.kr/articles/1141039
+    ("나들이·산책", "함평자연생태공원"),
 ]
 
 # 카테고리 코드가 따로 없어 제목 키워드로 보완 수집하는 것들
